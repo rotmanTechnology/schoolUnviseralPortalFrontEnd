@@ -1,0 +1,44 @@
+import { Platform } from "react-native";
+import * as SecureStore from "expo-secure-store";
+
+const isWeb = Platform.OS === "web";
+
+// ✅ SET ITEM
+export const setItem = async (key: string, value: string) => {
+  try {
+    if (isWeb) {
+      localStorage.setItem(key, value);
+    } else {
+      await SecureStore.setItemAsync(key, value);
+    }
+  } catch (error) {
+    console.error("setItem error:", error);
+  }
+};
+
+// ✅ GET ITEM
+export const getItem = async (key: string) => {
+  try {
+    if (isWeb) {
+      return localStorage.getItem(key);
+    } else {
+      return await SecureStore.getItemAsync(key);
+    }
+  } catch (error) {
+    console.error("getItem error:", error);
+    return null;
+  }
+};
+
+// ✅ REMOVE ITEM
+export const removeItem = async (key: string) => {
+  try {
+    if (isWeb) {
+      localStorage.removeItem(key);
+    } else {
+      await SecureStore.deleteItemAsync(key);
+    }
+  } catch (error) {
+    console.error("removeItem error:", error);
+  }
+};
